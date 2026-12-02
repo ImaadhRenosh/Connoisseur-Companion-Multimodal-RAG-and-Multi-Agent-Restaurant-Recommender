@@ -80,63 +80,62 @@ To set up and run the project locally:
 ### Module 1, Lesson 1: Structure unstructured restaurant text with an LLM
 Each of the 210 descriptions goes to Granite with a one-shot prompt. The output is validated against a Pydantic `Restaurant` schema. If validation fails, a second "JSON repair" prompt fixes it, with up to 3 attempts.
 
-<img width="900" alt="M1L1 structure for loop" src="screenshots/M1L1_structure_for_loop.png" />
+![M1L1 structure for loop](screenshots%20for%20final%20capstone%20project/M1L1_structure_for_loop.png)
 
 ### Module 1, Lesson 2: Caption recipe and review images with a vision LLM
 Llama 4 Maverick captions all 109 recipe images. Review photos are captioned with the written review as context, and image downloads use exponential-backoff retries.
 
-<img width="900" alt="M1L2 caption all recipes" src="screenshots/M1L2_caption_all_recipes.png" />
+![M1L2 caption all recipes](screenshots%20for%20final%20capstone%20project/M1L2_caption_all_recipes.png)
 
 ### Module 1, Lesson 3: Command-line data management UI
 `new_data_entry_process()` turns a new restaurant paragraph into a validated record. It strips stray markdown fences, retries JSON parsing through the repair prompt, validates with Pydantic, fills safe defaults on failure, and attaches an `itemId`.
 
-<img width="900" alt="M1L3 new data entry process" src="screenshots/M1L3_new_data_entry_process.png" />
+![M1L3 new data entry process](screenshots%20for%20final%20capstone%20project/M1L3_new_data_entry_process.png)
 
 ### Module 2, Lesson 1: Build the multimodal vector index
 Restaurant articles are embedded with MiniLM and food images with CLIP, then stored in two persistent Chroma collections.
 
-<img width="740" alt="M2L1 multimodal vector index" src="screenshots/M2L1_multimodal_vector_index.png" />
+![M2L1 multimodal vector index](screenshots%20for%20final%20capstone%20project/M2L1_multimodal_vector_index.png)
 
 ### Module 2, Lesson 2: Similarity retrieval with metadata filtering
 This lesson covers top-k text retrieval with and without a `location` filter, plus image-to-image search over the CLIP index.
 
-<img width="760" alt="M2L2 similarity retrieval" src="screenshots/M2L2_similarity_retrieval.png" />
+![M2L2 similarity retrieval](screenshots%20for%20final%20capstone%20project/M2L2_similarity_retrieval.png)
 
 ### Module 2, Lesson 3: Multimodal fusion and reranking
 Distances become similarities (`1 - distance`). Scores are min-max normalised within each modality and combined with weights. The screenshot compares text-heavy (0.8 / 0.2) and image-heavy (0.3 / 0.7) fusion on the same query.
 
-<img width="900" alt="M2L3 multimodal fusion results" src="screenshots/M2L3_multimodal_fusion_results.png" />
+![M2L3 multimodal fusion results](screenshots%20for%20final%20capstone%20project/M2L3_multimodal_fusion_results.png)
 
 ### Module 3, Lesson 1: Design six specialised agents
 Each agent gets a role, a goal and a backstory. The screenshot shows the Food Style Expert configuration.
 
-<img width="900" alt="M3L1 food style expert goal" src="screenshots/M3L1_food_style_expert_goal.png" />
+![M3L1 food style expert goal](screenshots%20for%20final%20capstone%20project/M3L1_food_style_expert_goal.png)
 
 ### Module 3, Lesson 2: Orchestrate the multi-agent workflow
 The workflow uses a shared 9-field state and four phases: profile, then retrieval, then trends, styles and nutrition in parallel through `ThreadPoolExecutor`, then synthesis. I tested it with a health-conscious vegan persona and an adventurous foodie persona.
 
-<img width="900" alt="M3L2 node analyze styles" src="screenshots/M3L2_node_analyze_styles.png" />
+![M3L2 node analyze styles](screenshots%20for%20final%20capstone%20project/M3L2_node_analyze_styles.png)
 
 ### Module 3, Lesson 3: Gradio chatbot interface
 The chatbot classifies intent into five classes (restaurant, recipe, both, clarification or database), extracts preferences into JSON and formats the recommendations.
 
-<img width="900" alt="M3L3 preference extraction test" src="screenshots/M3L3_preference_extraction_test.png" />
+![M3L3 preference extraction test](screenshots%20for%20final%20capstone%20project/%C2%A0M3L3_preference_extraction_test.png)
 
 ### Module 4, Lesson 1: MCP server
 The FastMCP server `Connoisseur-Server` exposes the culinary map as a resource and three tools: `get_restaurant_info`, `recommend_by_vibe` and `get_review`.
 
-<img width="900" alt="M4L1 MCP server" src="screenshots/M4L1_Configure_Tools_Data_MCP_Server.png" />
+![M4L1 MCP server](screenshots%20for%20final%20capstone%20project/M4L1_Configure_Tools_Data_MCP_Server.png)
 
 ### Module 4, Lesson 2: MCP client
 The client connects over stdio and discovers the server's tools and resources. It also declares filesystem roots and handles sampling requests by calling Claude on the server's behalf.
 
-<img width="900" alt="M4L2 MCP client" src="screenshots/M4L2_Build_Test_MCP_Client.png" />
+![M4L2 MCP client](screenshots%20for%20final%20capstone%20project/M4L2_Build_Test_MCP_Client.png)
 
 ### Module 4, Lesson 3: LLM-based MCP host
 Granite runs a ReAct loop that picks MCP tools, calls them and answers in a Gradio chat UI.
 
-<img width="900" alt="M4L3 MCP host" src="screenshots/M4L3_Design_LLM_MCP_Host.png" />
-
+![M4L3 MCP host](screenshots%20for%20final%20capstone%20project/M4L3_Design_LLM_MCP_Host.png)
 ## Known Limitations and Next Steps
 These are the gaps I found while reviewing my own outputs. Each one is a concrete next step.
 
