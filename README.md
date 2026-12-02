@@ -120,7 +120,7 @@ The workflow uses a shared 9-field state and four phases: profile, then retrieva
 ### Module 3, Lesson 3: Gradio chatbot interface
 The chatbot classifies intent into five classes (restaurant, recipe, both, clarification or database), extracts preferences into JSON and formats the recommendations.
 
-![M3L3 preference extraction test](screenshots%20for%20final%20capstone%20project/M3L3_preference_extraction_test.png)
+<img width="842" height="632" alt=" M3L3_preference_extraction_test" src="https://github.com/user-attachments/assets/0afd2229-3b16-46e0-8a7a-0e80f89b2ee9" />
 
 ### Module 4, Lesson 1: MCP server
 The FastMCP server `Connoisseur-Server` exposes the culinary map as a resource and three tools: `get_restaurant_info`, `recommend_by_vibe` and `get_review`.
